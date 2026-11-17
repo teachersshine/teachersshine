@@ -22,7 +22,7 @@ const collectionPacks = [
       "Une Star Box pour valoriser les efforts des élèves, accompagnée d'un pointeur offert.",
 
     price: 45,
-    originalPrice: 54,
+    originalPrice: 55,
 
     image: findProduct(23).image,
 
@@ -53,7 +53,7 @@ const collectionPacks = [
       "Un jeu de pêche éducatif pour animer la classe, accompagné d'une sonnette offerte.",
 
     price: 38,
-    originalPrice: 51,
+    originalPrice: 52,
 
     image: findProduct(13).image,
 
