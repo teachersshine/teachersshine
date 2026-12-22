@@ -85,7 +85,7 @@ const featuredProducts = [
     badge: "Nouveau",
   },
   {
-    id: 3,
+    id: 21,
     name: "Medailles",
     price: "2.500 DT",
     category: "Récompenses",
@@ -93,9 +93,9 @@ const featuredProducts = [
     badge: "",
   },
   {
-    id: 4,
+    id: 22,
     name: "Trophées",
-    price: "7.000 DT",
+    price: "7.500 DT",
     category: "Récompenses",
     image: trophees,
     badge: "Top vente",
