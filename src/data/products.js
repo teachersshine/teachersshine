@@ -37,6 +37,17 @@ const products = [
     category: "Outils enseignants",
     categorySlug: "outils-enseignants",
     image: imagePath("Sonnette.webp"),
+    images: [
+      imagePath("Sonnette.webp"),
+      imagePath("Sonnette1.webp"),
+      imagePath("Sonnette2.webp"),
+      imagePath("Sonnette3.webp"),
+      imagePath("Sonnette4.webp"),
+      imagePath("Sonnette5.webp"),
+      imagePath("Sonnette6.webp"),
+      imagePath("Sonnette7.webp"),
+      imagePath("Sonnette8.webp"),
+    ],
     badge: "Nouveau",
     description:
       "Une sonnette pratique pour attirer facilement l'attention des élèves.",
@@ -114,20 +125,6 @@ const products = [
     badge: "",
     description:
       "Une activité ludique basée sur les sons.",
-    available: true,
-  },
-
-  {
-    id: 16,
-    name: "Like / Dislike Game",
-    slug: "like-dislike-game",
-    price: 20.0,
-    category: "Jeux éducatifs",
-    categorySlug: "jeux-educatifs",
-    image: imagePath("LikeDislikeGame.webp"),
-    badge: "",
-    description:
-      "Une activité interactive pour faire participer les élèves.",
     available: true,
   },
 
@@ -480,6 +477,14 @@ const products = [
     category: "Outils enseignants",
     categorySlug: "outils-enseignants",
     image: imagePath("TimerStand1.webp"),
+    images: [
+      imagePath("TimerStand1.webp"),
+      imagePath("TimerStand2.webp"),
+      imagePath("TimerStand3.webp"),
+      imagePath("TimerStand4.webp"),
+      imagePath("TimerStand5.webp"),
+      imagePath("TimerStand6.webp"),
+    ],
     badge: "",
     description:
       "Un support pratique pour gérer le temps pendant vos activités.",
@@ -493,7 +498,16 @@ const products = [
     price: 40.0,
     category: "Outils enseignants",
     categorySlug: "outils-enseignants",
-    image: imagePath("TimerStand2.webp"),
+    image: imagePath("TimersStand2.webp"),
+    images: [
+      imagePath("TimersStand2.webp"),
+      imagePath("TimersStand3.webp"),
+      imagePath("TimersStand4.webp"),
+      imagePath("TimersStand5.webp"),
+      imagePath("TimersStand6.webp"),
+      imagePath("TimersStand7.webp"),
+      imagePath("TimersStand8.webp"),
+    ],
     badge: "",
     description:
       "Un support timer pratique pour organiser vos activités.",
@@ -585,6 +599,13 @@ const products = [
     category: "Sacs & trousses",
     categorySlug: "sacs-trousses",
     image: imagePath("Cartable.webp"),
+    images: [
+      imagePath("Cartable.webp"),
+      imagePath("Cartable1.webp"),
+      imagePath("Cartable2.webp"),
+      imagePath("Cartable3.webp"),
+      imagePath("Cartable4.webp"),
+    ],
     badge: "",
     description:
       "Un cartable pratique pour transporter facilement vos affaires.",

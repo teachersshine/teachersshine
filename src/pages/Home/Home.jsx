@@ -79,7 +79,7 @@ const featuredProducts = [
   {
     id: 2,
     name: "Sonnette de classe",
-    price: "13.000 DT",
+    price: "14.000 DT",
     category: "Outils enseignants",
     image: Sonnette,
     badge: "Nouveau",
