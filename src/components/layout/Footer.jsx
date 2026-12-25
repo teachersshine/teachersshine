@@ -187,7 +187,7 @@ function Footer() {
 
           {/* WhatsApp principal */}
           <a
-            href="https://wa.me/21626900751"
+            href="https://wa.me/21627527171"
             className="footer-whatsapp"
             target="_blank"
             rel="noopener noreferrer"
@@ -205,7 +205,7 @@ function Footer() {
               </span>
 
               <strong>
-                +216 26 900 751
+                +216 27 527 171
               </strong>
 
             </div>
@@ -220,7 +220,7 @@ function Footer() {
 
             {/* Téléphone */}
             <a
-              href="tel:+21626900751"
+              href="tel:+21627527171"
               className="footer-contact-item"
             >
 
@@ -235,7 +235,7 @@ function Footer() {
                 </small>
 
                 <strong>
-                  +216 26 900 751
+                  +216 27 527 171
                 </strong>
 
               </span>

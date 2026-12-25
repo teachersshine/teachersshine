@@ -131,7 +131,7 @@ function Contact() {
             <div className="ts-contact-info-list">
               <a
                 className="ts-contact-info-card"
-                href="tel:+21626900751"
+                href="tel:+21627527171"
               >
                 <span className="ts-contact-info-icon">
                   <FiPhone aria-hidden="true" />
@@ -139,7 +139,7 @@ function Contact() {
 
                 <span className="ts-contact-info-text">
                   <span className="ts-contact-info-label">Téléphone</span>
-                  <strong>+216 26 900 751</strong>
+                  <strong>+216 27 527 171</strong>
                   <span className="ts-contact-info-hint">
                     Appelez-nous pour vos questions
                   </span>
