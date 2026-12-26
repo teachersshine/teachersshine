@@ -1,7 +1,11 @@
+
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
 import {
   FiArrowRight,
   FiCheck,
+  FiChevronLeft,
   FiChevronRight,
   FiHeart,
   FiShoppingBag,
@@ -14,6 +18,7 @@ import {
   FiPackage,
   FiMessageCircle,
   FiShield,
+  FiPlus,
 } from "react-icons/fi";
 
 import {
@@ -23,49 +28,140 @@ import {
 } from "react-icons/gi";
 
 import "./Home.css";
-import pointeur from "../../assets/images/products/Pointeurs.png"
-import Sonnette from "../../assets/images/products/Sonnette.png"
-import medailles from "../../assets/images/products/medailles.png"
-import trophees from "../../assets/images/products/trophees.png"
-function Home() {
-  /* ==================================================
-     DATA
-  ================================================== */
 
-  const categories = [
-    {
-      id: "teachers-tools",
-      icon: <GiTeacher />,
-      title: "Outils enseignants",
-      description:
-        "Des accessoires pratiques pour faciliter votre quotidien en classe.",
-      count: "Accessoires",
-    },
-    {
-      id: "bags",
-      icon: <GiSchoolBag />,
-      title: "Sacs & trousses",
-      description:
-        "Des solutions pratiques pour organiser vos affaires.",
-      count: "Organisation",
-    },
-    {
-      id: "educational-games",
-      icon: <FiBookOpen />,
-      title: "Jeux éducatifs",
-      description:
-        "Des activités pour apprendre autrement et avec plaisir.",
-      count: "Éducation",
-    },
-    {
-      id: "rewards",
-      icon: <FiAward />,
-      title: "Récompenses",
-      description:
-        "Des petites attentions pour encourager vos élèves.",
-      count: "Motivation",
-    },
-  ];
+// Product images
+import pointeur from "../../assets/images/products/Pointeurs.png";
+import sonnette from "../../assets/images/products/Sonnette.png";
+import medailles from "../../assets/images/products/medailles.png";
+import trophees from "../../assets/images/products/trophees.png";
+
+// Advertising banner images
+import bannerPointeur from "../../assets/bannier/pointeur.webp";
+import bannerSonnette from "../../assets/bannier/sonnette.webp";
+import bannerMedailles from "../../assets/bannier/médaille.webp";
+import bannerTrophees from "../../assets/bannier/trophees.webp";
+import bannerTampons from "../../assets/bannier/stamps.webp";
+
+/* =========================================================
+   CONFIGURATION
+========================================================= */
+
+const SLIDE_INTERVAL = 4000;
+
+/* =========================================================
+   HERO SLIDES
+========================================================= */
+
+const heroSlides = [
+  {
+    id: "pointeur",
+    image: bannerPointeur,
+    alt: "Enseignant utilisant un pointeur devant ses élèves",
+    eyebrow: "L'outil indispensable en classe",
+    title: "Captez l'attention.",
+    highlight: "Faites la différence.",
+    description:
+      "Rendez vos présentations plus interactives avec des accessoires conçus pour accompagner chaque enseignant.",
+    button: "Découvrir le pointeur",
+    link: "/product/1",
+    theme: "mint",
+  },
+  {
+    id: "sonnette",
+    image: bannerSonnette,
+    alt: "Enseignant utilisant une sonnette pour attirer l'attention de sa classe",
+    eyebrow: "Une classe plus attentive",
+    title: "Un petit geste.",
+    highlight: "Toute l'attention.",
+    description:
+      "Attirez facilement l'attention de vos élèves avec une sonnette pratique et originale.",
+    button: "Découvrir la sonnette",
+    link: "/product/2",
+    theme: "peach",
+  },
+  {
+    id: "medailles",
+    image: bannerMedailles,
+    alt: "Enseignant remettant une médaille à un élève",
+    eyebrow: "Chaque effort mérite d'être célébré",
+    title: "Encouragez leurs efforts.",
+    highlight: "Célébrez leurs réussites.",
+    description:
+      "Faites plaisir à vos élèves et valorisez leurs progrès avec des médailles qui donnent le sourire.",
+    button: "Découvrir les médailles",
+    link: "/product/21",
+    theme: "mint",
+  },
+  {
+    id: "trophees",
+    image: bannerTrophees,
+    alt: "Enseignant remettant un trophée à un élève",
+    eyebrow: "La motivation commence par un encouragement",
+    title: "Récompensez leurs réussites.",
+    highlight: "Inspirez leur avenir.",
+    description:
+      "Transformez chaque réussite en un souvenir spécial avec nos trophées pour élèves.",
+    button: "Découvrir les trophées",
+    link: "/product/22",
+    theme: "peach",
+  },
+  {
+    id: "tampons",
+    image: bannerTampons,
+    alt: "Enseignant utilisant un tampon sur le cahier d'un élève",
+    eyebrow: "Ajoutez une touche de créativité",
+    title: "Un encouragement.",
+    highlight: "Un sourire en plus.",
+    description:
+      "Apportez une touche ludique à vos corrections et encouragez vos élèves au quotidien.",
+    button: "Explorer nos produits",
+    link: "/shop",
+    theme: "mint",
+  },
+];
+
+/* =========================================================
+   CATEGORIES
+========================================================= */
+
+const categories = [
+  {
+    id: "teachers-tools",
+    icon: <GiTeacher />,
+    title: "Outils enseignants",
+    description:
+      "Des accessoires pratiques pour faciliter votre quotidien en classe.",
+    count: "Accessoires",
+  },
+  {
+    id: "bags",
+    icon: <GiSchoolBag />,
+    title: "Sacs & trousses",
+    description:
+      "Des solutions pratiques pour organiser vos affaires.",
+    count: "Organisation",
+  },
+  {
+    id: "educational-games",
+    icon: <FiBookOpen />,
+    title: "Jeux éducatifs",
+    description:
+      "Des activités pour apprendre autrement et avec plaisir.",
+    count: "Éducation",
+  },
+  {
+    id: "rewards",
+    icon: <FiAward />,
+    title: "Récompenses",
+    description:
+      "Des petites attentions pour encourager vos élèves.",
+    count: "Motivation",
+  },
+];
+
+/* =========================================================
+   FEATURED PRODUCTS
+========================================================= */
 
 const featuredProducts = [
   {
@@ -81,12 +177,12 @@ const featuredProducts = [
     name: "Sonnette de classe",
     price: "14.000 DT",
     category: "Outils enseignants",
-    image: Sonnette,
+    image: sonnette,
     badge: "Nouveau",
   },
   {
     id: 21,
-    name: "Medailles",
+    name: "Médailles",
     price: "2.500 DT",
     category: "Récompenses",
     image: medailles,
@@ -102,258 +198,289 @@ const featuredProducts = [
   },
 ];
 
-  const benefits = [
-    {
-      icon: <FiPackage />,
-      title: "Produits sélectionnés",
-      text: "Des articles utiles et pensés pour le quotidien des enseignants.",
-    },
-    {
-      icon: <FiZap />,
-      title: "Simple & pratique",
-      text: "Une expérience claire pour trouver rapidement ce dont vous avez besoin.",
-    },
-    {
-      icon: <FiTruck />,
-      title: "Livraison en Tunisie",
-      text: "Nous préparons votre commande avec soin pour une livraison partout en Tunisie.",
-    },
-    {
-      icon: <FiMessageCircle />,
-      title: "Commande facile",
-      text: "Un parcours simple pour commander et nous contacter rapidement.",
-    },
-  ];
+/* =========================================================
+   BENEFITS
+========================================================= */
 
-  const stats = [
-    {
-      icon: <FiUsers />,
-      value: "Pour vous",
-      label: "Pensé pour les enseignants",
-    },
-    {
-      icon: <FiPackage />,
-      value: "Sélection",
-      label: "Produits utiles",
-    },
-    {
-      icon: <FiHeart />,
-      value: "Avec soin",
-      label: "Chaque commande",
-    },
-  ];
+const benefits = [
+  {
+    icon: <FiPackage />,
+    title: "Produits sélectionnés",
+    text: "Des articles utiles et pensés pour le quotidien des enseignants.",
+  },
+  {
+    icon: <FiZap />,
+    title: "Simple & pratique",
+    text: "Une expérience claire pour trouver rapidement ce dont vous avez besoin.",
+  },
+  {
+    icon: <FiTruck />,
+    title: "Livraison en Tunisie",
+    text: "Nous préparons votre commande avec soin pour une livraison partout en Tunisie.",
+  },
+  {
+    icon: <FiMessageCircle />,
+    title: "Commande facile",
+    text: "Un parcours simple pour commander et nous contacter rapidement.",
+  },
+];
 
-  /* ==================================================
+/* =========================================================
+   STATS
+========================================================= */
+
+const stats = [
+  {
+    icon: <FiUsers />,
+    value: "Pour vous",
+    label: "Pensé pour les enseignants",
+  },
+  {
+    icon: <FiPackage />,
+    value: "Sélection",
+    label: "Produits utiles",
+  },
+  {
+    icon: <FiHeart />,
+    value: "Avec soin",
+    label: "Chaque commande",
+  },
+];
+
+/* =========================================================
+   HOME COMPONENT
+========================================================= */
+
+function Home() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const currentSlide = heroSlides[activeSlide];
+
+  /* -----------------------------------------------
+     Navigation du slider
+  ----------------------------------------------- */
+
+  const goToSlide = useCallback((index) => {
+    setActiveSlide(
+      (index + heroSlides.length) % heroSlides.length
+    );
+  }, []);
+
+  const nextSlide = useCallback(() => {
+    setActiveSlide((current) =>
+      (current + 1) % heroSlides.length
+    );
+  }, []);
+
+  const previousSlide = useCallback(() => {
+    setActiveSlide((current) =>
+      (current - 1 + heroSlides.length) % heroSlides.length
+    );
+  }, []);
+
+  /* -----------------------------------------------
+     Défilement automatique
+  ----------------------------------------------- */
+
+  useEffect(() => {
+    if (isPaused) return undefined;
+
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) =>
+        (current + 1) % heroSlides.length
+      );
+    }, SLIDE_INTERVAL);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
+
+  /* =====================================================
      RENDER
-  ================================================== */
+  ===================================================== */
 
   return (
     <main className="home">
 
-      {/* ==================================================
-          HERO
-      ================================================== */}
+      {/* =================================================
+          HERO / ADVERTISING SLIDER
+      ================================================= */}
 
-      <section className="hero">
+      <section
+        className={`hero-slider hero-slider-${currentSlide.theme}`}
+        aria-label="Nos produits à découvrir"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onFocus={() => setIsPaused(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setIsPaused(false);
+          }
+        }}
+      >
 
-        <div className="hero-glow hero-glow-one" />
-        <div className="hero-glow hero-glow-two" />
+        {/* Slides */}
 
-        <div className="container hero-container">
+        <div className="hero-slider-track">
 
-          {/* LEFT */}
+          {heroSlides.map((slide, index) => (
+            <article
+              className={`hero-slide ${
+                index === activeSlide ? "active" : ""
+              }`}
+              key={slide.id}
+              aria-hidden={index !== activeSlide}
+            >
 
-          <div className="hero-content">
+              <div className="hero-slide-background" />
 
-            <div className="hero-eyebrow">
-              <span className="hero-eyebrow-icon">
-                <GiTeacher />
-              </span>
+              <div className="container hero-slide-container">
 
-              <span>
-                L'univers des enseignants
-              </span>
+                {/* Left content */}
 
-              <span className="hero-eyebrow-dot" />
-            </div>
+                <div className="hero-slide-content">
 
-            <h1 className="hero-title">
-              Rendez votre
-              <span> quotidien en classe </span>
-              plus simple.
-            </h1>
+                  <div className="hero-slide-eyebrow">
+                    <span className="hero-slide-eyebrow-icon">
+                      <GiTeacher />
+                    </span>
 
-            <p className="hero-description">
-              Découvrez des outils, accessoires, jeux et articles
-              soigneusement sélectionnés pour accompagner les enseignants
-              au quotidien.
-            </p>
+                    <span>{slide.eyebrow}</span>
+                  </div>
 
-            <div className="hero-actions">
+                  <h1 className="hero-slide-title">
+                    {slide.title}
+                    <span>{slide.highlight}</span>
+                  </h1>
 
-              <Link
-                to="/shop"
-                className="hero-primary-button"
-              >
-                <span>Découvrir la boutique</span>
-                <FiArrowRight />
-              </Link>
+                  <p className="hero-slide-description">
+                    {slide.description}
+                  </p>
 
-              <a
-                href="#categories"
-                className="hero-secondary-button"
-              >
-                Explorer les catégories
-                <FiChevronRight />
-              </a>
+                  <div className="hero-slide-actions">
 
-            </div>
+                    <Link
+                      to={slide.link}
+                      className="hero-slide-primary-button"
+                      tabIndex={index === activeSlide ? 0 : -1}
+                    >
+                      <span>{slide.button}</span>
+                      <FiArrowRight />
+                    </Link>
 
-            {/* TRUST */}
+                    <Link
+                      to="/shop"
+                      className="hero-slide-secondary-button"
+                      tabIndex={index === activeSlide ? 0 : -1}
+                    >
+                      Toute la boutique
+                    </Link>
 
-            <div className="hero-trust">
+                  </div>
 
-              <div className="hero-trust-item">
-                <span className="hero-trust-icon">
-                  <FiCheck />
-                </span>
+                  <div className="hero-slide-trust">
 
-                <span>Produits utiles</span>
-              </div>
+                    <span>
+                      <FiCheck />
+                      Produits sélectionnés
+                    </span>
 
-              <div className="hero-trust-item">
-                <span className="hero-trust-icon">
-                  <FiCheck />
-                </span>
+                    <span>
+                      <FiTruck />
+                      Livraison en Tunisie
+                    </span>
 
-                <span>Commande simple</span>
-              </div>
+                  </div>
 
-              <div className="hero-trust-item">
-                <span className="hero-trust-icon">
-                  <FiCheck />
-                </span>
-
-                <span>Livraison en Tunisie</span>
-              </div>
-
-            </div>
-
-          </div>
-
-
-          {/* RIGHT / VISUAL */}
-
-          <div className="hero-visual">
-
-            <div className="hero-orbit hero-orbit-one" />
-            <div className="hero-orbit hero-orbit-two" />
-
-            <div className="hero-product-stage">
-
-              <div className="hero-stage-header">
-                <div>
-                  <span>Collection</span>
-                  <strong>TeacherShine</strong>
                 </div>
 
-                <span className="hero-stage-badge">
-                  <FiStar />
-                  Favoris
-                </span>
-              </div>
+                {/* Right image */}
 
-              <div className="hero-stage-main">
+                <div className="hero-slide-visual">
 
-                <div className="hero-stage-circle" />
+                  <div className="hero-slide-image-wrapper">
 
-                <div className="hero-stage-product">
+                    <img
+                      src={slide.image}
+                      alt={slide.alt}
+                      className="hero-slide-image"
+                      loading={index === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      fetchPriority={index === 0 ? "high" : "auto"}
+                    />
 
-                  <GiTeacher />
+                    <div className="hero-slide-image-decoration" />
 
-                  <span>
-                    Pour les enseignants
-                  </span>
+                  </div>
+
+                  <div className="hero-slide-floating-card">
+                    <span className="hero-floating-icon">
+                      <FiStar />
+                    </span>
+
+                    <div>
+                      <strong>TeacherShine</strong>
+                      <span>Créé pour inspirer</span>
+                    </div>
+                  </div>
 
                 </div>
 
               </div>
 
-              <div className="hero-stage-footer">
-
-                <div className="hero-stage-footer-icon">
-                  <FiShoppingBag />
-                </div>
-
-                <div>
-                  <strong>
-                    Des outils qui font la différence
-                  </strong>
-
-                  <span>
-                    Pratiques • utiles • créatifs
-                  </span>
-                </div>
-
-              </div>
-
-            </div>
-
-
-            {/* Floating card */}
-
-            <div className="hero-floating-card hero-floating-card-left">
-
-              <div className="floating-icon floating-icon-green">
-                <FiCheck />
-              </div>
-
-              <div>
-                <strong>Bien pensé</strong>
-                <span>Pour la classe</span>
-              </div>
-
-            </div>
-
-
-            <div className="hero-floating-card hero-floating-card-right">
-
-              <div className="floating-icon floating-icon-yellow">
-                <FiStar />
-              </div>
-
-              <div>
-                <strong>Nos favoris</strong>
-                <span>Très appréciés</span>
-              </div>
-
-            </div>
-
-          </div>
+            </article>
+          ))}
 
         </div>
 
+        {/* Slider controls */}
 
-        {/* HERO BOTTOM STATS */}
+        <div className="container hero-slider-controls">
 
-        <div className="container hero-stats-container">
+          <div className="hero-slider-pagination">
 
-          <div className="hero-stats">
+            <span className="hero-slider-counter">
+              {String(activeSlide + 1).padStart(2, "0")}
+              <span>/</span>
+              {String(heroSlides.length).padStart(2, "0")}
+            </span>
 
-            {stats.map((stat) => (
-              <div className="hero-stat" key={stat.label}>
+            <div className="hero-slider-dots">
+              {heroSlides.map((slide, index) => (
+                <button
+                  type="button"
+                  key={slide.id}
+                  className={`hero-slider-dot ${
+                    activeSlide === index ? "active" : ""
+                  }`}
+                  onClick={() => goToSlide(index)}
+                  aria-label={`Afficher la bannière ${index + 1}`}
+                  aria-current={activeSlide === index ? "true" : undefined}
+                />
+              ))}
+            </div>
 
-                <div className="hero-stat-icon">
-                  {stat.icon}
-                </div>
+          </div>
 
-                <div>
-                  <strong>{stat.value}</strong>
-                  <span>{stat.label}</span>
-                </div>
+          <div className="hero-slider-arrows">
 
-              </div>
-            ))}
+            <button
+              type="button"
+              className="hero-slider-arrow"
+              onClick={previousSlide}
+              aria-label="Bannière précédente"
+            >
+              <FiChevronLeft />
+            </button>
+
+            <button
+              type="button"
+              className="hero-slider-arrow"
+              onClick={nextSlide}
+              aria-label="Bannière suivante"
+            >
+              <FiChevronRight />
+            </button>
 
           </div>
 
@@ -361,10 +488,36 @@ const featuredProducts = [
 
       </section>
 
+      {/* =================================================
+          HERO STATS
+      ================================================= */}
 
-      {/* ==================================================
+      <div className="container hero-stats-container">
+
+        <div className="hero-stats">
+
+          {stats.map((stat) => (
+            <div className="hero-stat" key={stat.label}>
+
+              <div className="hero-stat-icon">
+                {stat.icon}
+              </div>
+
+              <div>
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </div>
+
+            </div>
+          ))}
+
+        </div>
+
+      </div>
+
+      {/* =================================================
           CATEGORIES
-      ================================================== */}
+      ================================================= */}
 
       <section
         className="section categories-section"
@@ -393,11 +546,9 @@ const featuredProducts = [
 
           </div>
 
-
           <div className="categories-grid">
 
             {categories.map((category, index) => (
-
               <Link
                 to="/shop"
                 className="category-card"
@@ -416,11 +567,9 @@ const featuredProducts = [
 
                 </div>
 
-
                 <div className="category-icon">
                   {category.icon}
                 </div>
-
 
                 <div className="category-content">
 
@@ -428,29 +577,18 @@ const featuredProducts = [
                     {category.count}
                   </span>
 
-                  <h3>
-                    {category.title}
-                  </h3>
+                  <h3>{category.title}</h3>
 
-                  <p>
-                    {category.description}
-                  </p>
+                  <p>{category.description}</p>
 
                 </div>
 
-
                 <div className="category-bottom">
-
-                  <span>
-                    Découvrir
-                  </span>
-
+                  <span>Découvrir</span>
                   <FiArrowRight />
-
                 </div>
 
               </Link>
-
             ))}
 
           </div>
@@ -459,10 +597,9 @@ const featuredProducts = [
 
       </section>
 
-
-      {/* ==================================================
+      {/* =================================================
           FEATURED PRODUCTS
-      ================================================== */}
+      ================================================= */}
 
       <section className="section products-section">
 
@@ -489,7 +626,6 @@ const featuredProducts = [
 
             </div>
 
-
             <Link
               to="/shop"
               className="products-view-all"
@@ -500,11 +636,9 @@ const featuredProducts = [
 
           </div>
 
-
           <div className="products-grid">
 
             {featuredProducts.map((product) => (
-
               <article
                 className="product-card"
                 key={product.id}
@@ -522,20 +656,6 @@ const featuredProducts = [
                     </span>
                   )}
 
-
-                  <button
-                    type="button"
-                    className="product-favorite"
-                    aria-label={`Ajouter ${product.name} aux favoris`}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      event.stopPropagation();
-                    }}
-                  >
-                    <FiHeart />
-                  </button>
-
-
                   <img
                     src={product.image}
                     alt={product.name}
@@ -544,19 +664,12 @@ const featuredProducts = [
                     decoding="async"
                   />
 
-
                   <div className="product-image-overlay">
-
-                    <span>
-                      Voir le produit
-                    </span>
-
+                    <span>Voir le produit</span>
                     <FiArrowRight />
-
                   </div>
 
                 </Link>
-
 
                 <div className="product-info">
 
@@ -570,7 +683,6 @@ const featuredProducts = [
                   >
                     {product.name}
                   </Link>
-
 
                   <div className="product-bottom">
 
@@ -591,11 +703,9 @@ const featuredProducts = [
                 </div>
 
               </article>
-
             ))}
 
           </div>
-
 
           <div className="products-mobile-cta">
 
@@ -613,10 +723,9 @@ const featuredProducts = [
 
       </section>
 
-
-      {/* ==================================================
-          BRAND / EXPERIENCE SECTION
-      ================================================== */}
+      {/* =================================================
+          BRAND / EXPERIENCE
+      ================================================= */}
 
       <section className="experience-section">
 
@@ -643,14 +752,11 @@ const featuredProducts = [
                 et agréables à utiliser.
               </p>
 
-
               <div className="experience-list">
 
                 <div className="experience-list-item">
 
-                  <span>
-                    <FiCheck />
-                  </span>
+                  <span><FiCheck /></span>
 
                   <div>
                     <strong>Des produits vraiment utiles</strong>
@@ -661,12 +767,9 @@ const featuredProducts = [
 
                 </div>
 
-
                 <div className="experience-list-item">
 
-                  <span>
-                    <FiCheck />
-                  </span>
+                  <span><FiCheck /></span>
 
                   <div>
                     <strong>Une expérience simple</strong>
@@ -677,12 +780,9 @@ const featuredProducts = [
 
                 </div>
 
-
                 <div className="experience-list-item">
 
-                  <span>
-                    <FiCheck />
-                  </span>
+                  <span><FiCheck /></span>
 
                   <div>
                     <strong>Une boutique qui évolue</strong>
@@ -695,7 +795,6 @@ const featuredProducts = [
 
               </div>
 
-
               <Link
                 to="/about"
                 className="experience-link"
@@ -706,7 +805,6 @@ const featuredProducts = [
 
             </div>
 
-
             <div className="experience-visual">
 
               <div className="experience-card experience-card-main">
@@ -715,9 +813,7 @@ const featuredProducts = [
                   <GiPencilRuler />
                 </div>
 
-                <span>
-                  TeacherShine
-                </span>
+                <span>TeacherShine</span>
 
                 <strong>
                   Créé pour
@@ -727,26 +823,14 @@ const featuredProducts = [
 
               </div>
 
-
               <div className="experience-card experience-card-small experience-card-small-one">
-
                 <FiHeart />
-
-                <span>
-                  Avec soin
-                </span>
-
+                <span>Avec soin</span>
               </div>
 
-
               <div className="experience-card experience-card-small experience-card-small-two">
-
                 <FiZap />
-
-                <span>
-                  Avec idée
-                </span>
-
+                <span>Avec idée</span>
               </div>
 
             </div>
@@ -757,10 +841,9 @@ const featuredProducts = [
 
       </section>
 
-
-      {/* ==================================================
+      {/* =================================================
           BENEFITS
-      ================================================== */}
+      ================================================= */}
 
       <section className="section benefits-section">
 
@@ -786,11 +869,9 @@ const featuredProducts = [
 
           </div>
 
-
           <div className="benefits-grid">
 
             {benefits.map((benefit) => (
-
               <div
                 className="benefit-card"
                 key={benefit.title}
@@ -800,16 +881,11 @@ const featuredProducts = [
                   {benefit.icon}
                 </div>
 
-                <h3>
-                  {benefit.title}
-                </h3>
+                <h3>{benefit.title}</h3>
 
-                <p>
-                  {benefit.text}
-                </p>
+                <p>{benefit.text}</p>
 
               </div>
-
             ))}
 
           </div>
@@ -818,10 +894,9 @@ const featuredProducts = [
 
       </section>
 
-
-      {/* ==================================================
+      {/* =================================================
           FINAL CTA
-      ================================================== */}
+      ================================================= */}
 
       <section className="final-cta">
 
@@ -831,7 +906,6 @@ const featuredProducts = [
 
             <div className="final-cta-decoration final-cta-decoration-one" />
             <div className="final-cta-decoration final-cta-decoration-two" />
-
 
             <div className="final-cta-icon">
               <FiShoppingBag />
@@ -854,7 +928,6 @@ const featuredProducts = [
               dans votre quotidien.
             </p>
 
-
             <Link
               to="/shop"
               className="final-cta-button"
@@ -862,7 +935,6 @@ const featuredProducts = [
               <span>Explorer la boutique</span>
               <FiArrowRight />
             </Link>
-
 
             <div className="final-cta-trust">
 
@@ -890,29 +962,6 @@ const featuredProducts = [
       </section>
 
     </main>
-  );
-}
-
-/*
-  Small local icon used by the quick-add button.
-  Keeping it here avoids another import.
-*/
-function FiPlus() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <line x1="12" y1="5" x2="12" y2="19" />
-      <line x1="5" y1="12" x2="19" y2="12" />
-    </svg>
   );
 }
 
